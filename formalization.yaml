@@ -1,0 +1,235 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Upper Bound on the 3D Translative Packing Density of the Regular Octahedron (delta_T(Oct) <= 950481232 / 1000000000)"
+  description: >-
+    Self-contained Lean 4.36.0 and Mathlib v4.36.0 formalization by Anders
+    Houlberg proving delta_T(Oct) <= 950481232 / 1000000000 (0.950481232) for
+    the 3D translative packing density of the regular octahedron Oct in R^3,
+    strictly improving Dostert, Guzman, de Oliveira Filho, and Vallentin (DCG
+    2017, 0.972912750; unchanged in Dostert's 2017 doctoral dissertation Table
+    3.3; also strictly improving Anders Houlberg's own congruent-packing preprint bound
+    0.972854901, DOI: 10.5281/zenodo.25448100), and closing 87.81% of Dostert et al.'s gap to Minkowski's optimal
+    lattice packing density 18/19 (approx. 0.947368421; Minkowski 1904). The
+    formalization defines Oct as the convex hull of the six vertices
+    (+-1, 0, 0), (0, +-1, 0), (0, 0, +-1) (all 12 edges of Euclidean length
+    sqrt(2)), proves its exact H-representation |x_0| + |x_1| + |x_2| <= 1,
+    the difference-body separation implication for disjoint translated
+    interiors, volume(Oct) <= 4/3, and the 3D Cohn-Elkies linear programming
+    bound for arbitrary (unrestricted, possibly non-periodic) translative
+    packings via 1D Gaussian-Hermite Fourier eigenfunction identities, shifted
+    1D Poisson summation, and 3D tensor products, and verifies a degree-30
+    B_3-invariant polynomial-Gaussian witness in pure exact integer arithmetic:
+    10 PSD Gram blocks (S = 2^40) certified via a scaled Cholesky
+    approximation with an exact integer diagonal-dominance check on the
+    symmetric residual for the Fourier-side nonnegativity proof, 54 1D-Kronecker polynomial identities (27 Gram checks
+    at W = 2^117 and 27 Hermite-to-monomial checks at W = 2^107), a global
+    Putinar Tail-SOS exterior certificate on |z|^2 >= 38825361/4000000 via
+    20 additional PSD Gram blocks (10 S1 blocks, 287 rows, and 10 projected
+    S2 blocks, 342 rows, projected onto the 174 orbit-coefficient equations)
+    certified via the same scaled Cholesky approximation with an exact
+    integer diagonal-dominance check on the symmetric residual verified by 27 1D-Kronecker polynomial identities
+    at W = 2^136, and a bounded sphere-pruned rectangular
+    tensor-degree (Da = 30, Dr = 15) exact-Nat Bernstein subdivision tree
+    (46 splits: 18 radial + 28 angular; 35 negative leaves + 12 supporting-
+    hyperplane sphere-pruned leaves) proving strict exterior negativity on the
+    remaining compact sliver y_0 + y_1 + y_2 >= 31/10, |y|^2 < 38825361/4000000,
+    with zero
+    sorry in Solution, zero native_decide, zero floating-point arithmetic, and
+    standard axioms only.
+  authors:
+    - "Anders Houlberg"
+  license: "CC-BY-NC-SA-4.0"
+  responsible_maintainers:
+    - "Anders Houlberg"
+
+classification:
+  arxiv:
+    - "math.MG"
+    - "math.OC"
+    - "math.CA"
+  msc2020:
+    - "52C17"
+    - "52A15"
+    - "90C22"
+
+sources:
+  - title: "Computer-Assisted Upper Bounds for Translative Packings of Three-Dimensional Platonic and Archimedean Polytopes"
+    authors:
+      - "Anders Houlberg"
+    id: "https://doi.org/10.5281/zenodo.25494357"
+    type: "paper"
+    location: "https://zenodo.org/records/25494357"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: >-
+      Author's companion paper and exact rational degree-30 SDP certificate
+      establishing delta_T(Oct) <= 0.950481232 for the regular octahedron
+      (alongside the regular tetrahedron, cuboctahedron, and truncated cube).
+      The present Lean 4.36.0 formalization eliminates all floating-point
+      arithmetic and C++ interval-arithmetic reliance, verifying the complete
+      analytic and algebraic proof chain for Oct inside the Lean 4.36.0 kernel.
+  - title: "New upper bounds for the density of translative packings of three-dimensional convex bodies with tetrahedral symmetry"
+    authors:
+      - "Maria Dostert"
+      - "Cristobal Guzman"
+      - "Fernando Mario de Oliveira Filho"
+      - "Frank Vallentin"
+    id: "arXiv:1510.02331"
+    type: "paper"
+    location: "https://arxiv.org/abs/1510.02331"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Discrete Comput. Geom. 58 (2017), 449-481
+      (DOI: 10.1007/s00454-017-9882-y); prior published upper bound
+      0.972912750 for the regular octahedron (Table 6; unchanged in Maria
+      Dostert's 2017 University of Cologne doctoral dissertation, Table 3.3).
+  - title: "New upper bounds on sphere packings I"
+    authors:
+      - "Henry Cohn"
+      - "Noam Elkies"
+    id: "arXiv:math/0110009"
+    type: "paper"
+    location: "https://arxiv.org/abs/math/0110009"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Ann. of Math. (2) 157 (2003), 689-714; linear programming framework adapted here to 3D translative packings."
+  - title: "Dichteste gitterfoermige Lagerung kongruenter Koerper"
+    authors:
+      - "Hermann Minkowski"
+    id: "https://eudml.org/doc/58586"
+    type: "paper"
+    location: "https://eudml.org/doc/58586"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Nachr. Ges. Wiss. Goettingen Math.-Phys. Kl. (1904), 311-355; proves optimal lattice packing density 18/19 (approx. 0.947368421) for the regular octahedron."
+
+related_formalizations:
+  - id: "https://repository.tudelft.nl/record/uuid:229b0db1-06e9-4cbd-9e90-e2e16bd162bb"
+    relationship: "independent"
+    note: >-
+      Ike Mulder, "Formal verification of upper bounds on translative packing
+      densities" (MSc thesis, TU Delft, 2019, supervised by Fernando
+      Mario de Oliveira Filho); closest prior formal verification of a 3D
+      translative polytope packing bound.
+  - id: "https://doi.org/10.5281/zenodo.25494357"
+    relationship: "supersedes"
+    note: >-
+      Author's earlier pure-Init Lean 4.33.1 component (Translative3DV1)
+      verified Gram-block PSD pivots, tail-SOS identities, and rational bound
+      inequalities while relying on a C++17 interval-arithmetic certifier for
+      exterior negativity; this Lean 4.36.0 + Mathlib formalization proves the
+      full analytic Cohn-Elkies theorem, Oct geometry, and pure-Nat exterior
+      negativity completely inside Lean with zero C++ or floating-point code.
+  - id: "https://github.com/thefundamentaltheor3m/Sphere-Packing-Lean"
+    relationship: "independent"
+    note: >-
+      Independent formalization of Cohn-Elkies linear programming bounds for
+      Euclidean sphere packings; the present repository develops a standalone
+      3D Gaussian-Hermite Fourier and shifted Poisson summation proof for
+      arbitrary translative packings of polytopes in R^3.
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Antigravity CLI"
+      models:
+        - "antigravity-cli-default-model (exact internal model ID not exposed by runtime)"
+      tool_setup: >-
+        Human-directed Lean 4.36.0 proof engineering and Python exact-integer
+        certificate generation from the author's exact rational degree-30 SDP
+        witness (DOI 10.5281/zenodo.25494357).
+    - method: "agent"
+      framework: "Claude Code CLI"
+      models:
+        - "claude-opus-5-6"
+      tool_setup: >-
+        Pre-submission isolated zero-prior-context adversarial audit on
+        read-only snapshots (separate from proof generation).
+  notes: >-
+    Directed and maintained by Anders Houlberg (ORCID 0009-0001-5943-3957,
+    anders@ainders.dk, Ainders Math Lab, Copenhagen). All proof terms are
+    machine-checked by Lean 4.36.0 with zero sorry in Solution, zero
+    native_decide/ofReduceBool/unsafe/partial/extern, and only the three
+    standard axioms [propext, Classical.choice, Quot.sound].
+
+status:
+  scope: >-
+    Proves Octahedron.upper_bound (deltaT <= 950481232 / 1000000000) and
+    Octahedron.oct_beats_prior_record (deltaT <= 950481232 / 1000000000 and deltaT < 972912750 / 1000000000) in Lean 4.36.0 with Mathlib v4.36.0 for
+    arbitrary translative packings of the regular octahedron in R^3 without
+    periodicity, countability, or measurability assumptions on the translation
+    set X. The only sorry stubs are the two challenge declarations in
+    Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "Octahedron.upper_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+    - declaration: "Octahedron.oct_beats_prior_record"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    The shared definition block (E, Oct, Packing, upperDensity, deltaT) in
+    Octahedron/Defs.lean matches Challenge.lean verbatim (file headers,
+    comments, and theorem declarations differ). Theorem statement and
+    transitive dependency correspondence is checked mechanically by lake
+    comparator across isolated Challenge.lean and Solution.lean builds (with
+    definition_names empty in comparator.json; explicit rfl definitional
+    equality of all five definitions is checked locally outside this
+    repository). Packing X permits boundary contact and imposes no
+    countability, discreteness, periodicity, or measurability assumption on X;
+    upperDensity uses outer Lebesgue measure in origin-centered Euclidean
+    balls Metric.ball 0 R as R -> top, and deltaT is the supremum over all
+    packings X. In Octahedron/Geometry.lean, Lean explicitly proves the
+    difference-body separation implication needed for the Cohn-Elkies bound
+    (disjoint open translates of Oct imply |d_0| + |d_1| + |d_2| >= 2).
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Anthropic Claude (claude-opus-5-6; two independent isolated zero-prior-context automated pre-submission audits)"
+  notes: >-
+    No independent external human peer review of the mathematics was completed
+    prior to submission. Anders Houlberg directed the project, supervised the
+    workflow, and inspected theorem statements and provenance metadata.
+    Pre-submission verification uses local clean-build Lean 4.36.0 multi-kernel
+    checks (lake --wfail build, #print axioms, leanchecker --fresh, leanexport
+    replayed by nanoda_bin and con-ron --verified, local comparator diagnostic,
+    standalone rfl fidelity check, and 6/6 positive/negative controls) together
+    with two independent isolated zero-prior-context automated audits by
+    Claude Opus 5.6 (R1 caught four metadata/script issues, all resolved and
+    re-verified in R2) run on read-only snapshots outside this repository.
+    Palomar's own Linux x86_64 bwrap mechanical verification and automated
+    editorial review take place separately upon registration.
+
+alignment:
+  namespace: "Octahedron"
+  statements:
+    - source: "Upper bound delta_T(Oct) <= 950481232 / 1000000000 for the 3D translative packing density of the regular octahedron"
+      lean: "Octahedron.upper_bound"
+      module: "Solution"
+      status: "proved"
+    - source: "Strict improvement over Dostert et al. (DCG 2017, 0.972912750)"
+      lean: "Octahedron.oct_beats_prior_record"
+      module: "Solution"
+      status: "proved"

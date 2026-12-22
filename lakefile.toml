@@ -1,0 +1,28 @@
+name = "oct_translative_packing"
+version = "0.1.0"
+description = "Lean 4 formalization proving delta_T(Oct) <= 0.950481232 for the 3D translative packing density of the regular octahedron"
+license = "CC-BY-NC-SA-4.0"
+keywords = ["math", "packing", "regular-octahedron", "cohn-elkies", "geometry"]
+defaultTargets = ["Octahedron", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Octahedron"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
